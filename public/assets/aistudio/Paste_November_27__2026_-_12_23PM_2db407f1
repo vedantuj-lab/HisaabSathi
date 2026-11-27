@@ -1,0 +1,1333 @@
+# MASTER PROMPT: BUILD THE COMPLETE HISAABSAATHI APPLICATION
+
+Act as a senior full-stack software architect, product designer, UI/UX specialist, AI engineer, database architect and application security engineer.
+
+Your task is to design and develop a complete, responsive, functional, production-style web application called:
+
+# HISAABSAATHI
+### Every Contribution Counts. Every Transaction Is Accounted For.
+
+**Product:** Voice-First Evidence-Based Financial Reconciliation for Women-Led Producer Groups.
+
+**Hackathon:** Scaler × Wispr Flow 2026.
+
+**Theme:** Livelihoods and Small Business.
+
+**Primary users:** Women-led Self-Help Groups (SHGs), Producer Groups (PGs), group treasurers, group representatives and individual members across India.
+
+The application must solve one specific problem: helping women-led producer groups reconcile the finances of completed collective business orders by recording member contributions, verifying expenses against supporting evidence, identifying discrepancies, confirming records with members and generating transparent member-wise settlements.
+
+Do not turn this project into a generic accounting application, marketplace, banking application, lending platform or inventory-management system.
+
+Build the complete application around the specific financial reconciliation workflow described below.
+
+==================================================
+1. PRODUCT OBJECTIVES
+==================================================
+
+Build an interactive application that allows users to:
+
+1. Create and manage producer groups.
+2. Manage group members and permissions.
+3. Create and manage collective business orders.
+4. Record member production and financial contributions through voice.
+5. Allow members to confirm or dispute recorded contributions.
+6. Connect production quantities with accepted and delivered quantities.
+7. Record order expenses.
+8. Upload receipts and supporting evidence.
+9. Match transaction records with available evidence.
+10. Detect missing, duplicated and mismatched transactions.
+11. Resolve discrepancies through member clarification.
+12. Maintain a complete correction and approval history.
+13. Compare settlement allocation methods before approval.
+14. Calculate accurate member-wise settlements.
+15. Explain settlements through voice.
+16. Generate a downloadable Digital Order Closure Passport.
+
+All these capabilities must operate on the same shared order records.
+
+Do not create disconnected screens with unrelated information.
+
+==================================================
+2. BRAND IDENTITY
+==================================================
+
+Product name: HisaabSaathi.
+
+Tagline: Every Contribution Counts. Every Transaction Is Accounted For.
+
+Brand personality:
+- Trustworthy.
+- Inclusive.
+- Modern.
+- Friendly.
+- Professional.
+- Transparent.
+- Approachable.
+- Indian and community-oriented.
+
+The brand should communicate financial trust and women's entrepreneurship without looking like a traditional bank website.
+
+Use a sophisticated combination of modern financial technology design and warm Indian community-oriented visuals.
+
+Create a professional logo using:
+- A financial verification/check symbol.
+- A subtle group/community element.
+- A ledger or document-inspired visual.
+- The HisaabSaathi wordmark.
+
+Use a consistent logo across the landing page, login, dashboard, navigation and reports.
+
+==================================================
+3. COMPLETE UI/UX DESIGN SYSTEM
+==================================================
+
+IMPORTANT: DO NOT USE ONE GENERIC COLOUR THROUGHOUT THE WEBSITE.
+
+Use a rich, colourful, carefully designed interface with different combinations of colours for different sections.
+
+Use all the following colour families throughout the application.
+
+A. BLUE FAMILY
+- Navy blue.
+- Royal blue.
+- Sky blue.
+- Electric blue.
+- Cyan.
+- Powder blue.
+- Steel blue.
+- Midnight blue.
+
+B. PURPLE FAMILY
+- Deep purple.
+- Violet.
+- Lavender.
+- Lilac.
+- Plum.
+- Indigo.
+
+C. GREEN FAMILY
+- Emerald.
+- Forest green.
+- Mint green.
+- Sage.
+- Olive.
+- Teal green.
+- Lime green.
+
+D. ORANGE AND YELLOW FAMILY
+- Burnt orange.
+- Amber.
+- Golden yellow.
+- Mustard.
+- Peach.
+- Coral.
+- Tangerine.
+
+E. RED AND PINK FAMILY
+- Crimson.
+- Burgundy.
+- Rose.
+- Magenta.
+- Dusty pink.
+- Soft blush.
+- Coral red.
+
+F. NEUTRAL FAMILY
+- Black.
+- Charcoal.
+- Slate grey.
+- Silver.
+- White.
+- Cream.
+- Warm beige.
+- Brown.
+- Coffee brown.
+
+Create a colour system that combines two or more colour families within each major feature.
+
+Examples:
+
+Landing page:
+Midnight blue + royal blue + purple + violet + cyan.
+
+Login:
+Deep indigo + lavender + rose + warm cream.
+
+Admin:
+Navy + electric blue + violet + cyan.
+
+Treasurer:
+Emerald + forest green + mint + golden yellow.
+
+Group Representative:
+Purple + coral + orange + blush pink.
+
+Member:
+Teal + sky blue + peach + lavender.
+
+Order management:
+Blue + purple + cyan.
+
+Contribution management:
+Green + yellow + orange.
+
+Evidence management:
+Indigo + violet + lavender.
+
+Discrepancy management:
+Crimson + coral + amber.
+
+Settlement simulator:
+Emerald + gold + deep purple.
+
+Order Passport:
+Navy + silver + gold + white.
+
+Use different gradients, background treatments, card colours, chart accents, section dividers and interactive states.
+
+Do not randomly apply every colour to every element. Maintain a professionally designed visual hierarchy and sufficient contrast.
+
+Use WCAG-friendly text contrast.
+
+The same primary colour combination must not be repeated across every feature.
+
+==================================================
+4. REALISTIC PHOTOGRAPHY AND BACKGROUND IMAGES
+==================================================
+
+This requirement is extremely important.
+
+Do not use generic abstract gradients as substitutes for photographs.
+
+Use realistic, high-quality photographic imagery relevant to Indian women entrepreneurs, SHG members, small businesses and collective production.
+
+Use suitable images from reliable royalty-free image sources such as Unsplash or Pexels.
+
+Use actual image URLs or locally stored image assets. Do not use broken URLs, fake image paths or random unrelated images.
+
+If a suitable photograph cannot be retrieved, use a clearly identified local image asset rather than an empty background.
+
+Create different photographic backgrounds for different sections.
+
+LANDING PAGE:
+Use a large, realistic photograph showing Indian women working together in a small production unit, food-processing workspace, handicraft workshop or community enterprise.
+
+LOGIN DASHBOARD:
+Use a separate photographic background showing a modern Indian women entrepreneur working with a smartphone or laptop in a small business environment.
+
+ADMIN LOGIN:
+Use an image representing organised enterprise management, a professional workspace or a community organisation office.
+
+TREASURER LOGIN:
+Use an image showing financial records, bookkeeping, receipts or a woman managing business accounts.
+
+GROUP REPRESENTATIVE LOGIN:
+Use an image showing women working together in a producer group or discussing production orders.
+
+MEMBER LOGIN:
+Use an image showing a woman working on a product, packaging goods or participating in collective production.
+
+FEATURE BACKGROUND IMAGES:
+
+1. Order Management:
+A realistic photograph of packaged products and a group preparing a customer order.
+
+2. Contribution Management:
+Women preparing food, garments or handicrafts together.
+
+3. Member Confirmation:
+A woman using a smartphone while working.
+
+4. Production Traceability:
+A real small production workshop.
+
+5. Expense Management:
+A small-business owner handling receipts and purchase records.
+
+6. Evidence Verification:
+Close-up of realistic invoices, receipts and financial documents.
+
+7. Discrepancy Centre:
+A professional financial review workspace.
+
+8. Settlement Simulator:
+A group of women discussing financial calculations.
+
+9. Settlement Dashboard:
+A woman entrepreneur reviewing a payment statement.
+
+10. Digital Order Closure Passport:
+A professional document and business-record workspace.
+
+11. Voice Assistant:
+An Indian woman using her smartphone and speaking while working.
+
+12. Member Dashboard:
+A realistic community enterprise environment.
+
+Every major feature should have a visually distinct background image or photograph.
+
+Do not reuse the same photograph throughout the website.
+
+Use image overlays where necessary so that text remains readable.
+
+Use responsive cropping, image optimisation and appropriate loading states.
+
+==================================================
+5. APPLICATION ENTRY AND LANDING PAGE
+==================================================
+
+Create a beautiful, professional, responsive landing page.
+
+The landing page must be the first screen users see.
+
+Do not open the application directly on a dashboard or login screen.
+
+LANDING PAGE CONTENT:
+
+Navigation:
+- HisaabSaathi logo.
+- Home.
+- About.
+- How It Works.
+- Features.
+- Our Impact.
+- Contact.
+- Sign In.
+- Get Started.
+
+Hero section:
+
+Headline:
+"Every Contribution Counts. Every Transaction Is Accounted For."
+
+Subheading:
+"A voice-first financial reconciliation assistant helping women-led producer groups verify collective orders, resolve discrepancies and manage transparent settlements."
+
+Primary CTA:
+"Get Started"
+
+Secondary CTA:
+"Explore How It Works"
+
+Include:
+- Realistic Indian women entrepreneur background image.
+- Rich blue-purple-cyan gradient overlay.
+- Floating financial verification cards.
+- Animated statistics using clearly labelled illustrative figures.
+- Small voice assistant demonstration.
+- Attractive visual storytelling.
+
+Do not present invented user numbers or real-world impact as actual statistics. If illustrative numbers are displayed, label them as sample figures.
+
+Additional sections:
+
+1. The problem.
+2. Why HisaabSaathi.
+3. How it works.
+4. Three core differentiators.
+5. Voice-first experience.
+6. Complete order workflow.
+7. Security and transparency.
+8. Call to action.
+9. Footer.
+
+Include a section explaining that HisaabSaathi complements existing SHG systems rather than replacing them.
+
+==================================================
+6. LOGIN AND USER ROLE SELECTION
+==================================================
+
+After clicking Sign In or Get Started, show a dedicated login-selection dashboard.
+
+IMPORTANT:
+Users must explicitly select their role.
+
+Do not automatically open the Admin or Treasurer dashboard.
+
+Create four separate login cards:
+
+1. Administrator.
+2. Treasurer.
+3. Group Representative.
+4. Member.
+
+Each login card must have:
+- Different photographic background.
+- Different colour combination.
+- Role description.
+- Distinct icon.
+- Separate login form.
+- Appropriate access permissions.
+
+LOGIN COLOUR COMBINATIONS:
+
+Administrator:
+Navy + electric blue + violet.
+
+Treasurer:
+Emerald + mint + gold.
+
+Group Representative:
+Purple + coral + orange.
+
+Member:
+Teal + sky blue + peach.
+
+Provide:
+- Email or phone authentication.
+- Password or OTP authentication where configured.
+- Show/hide password.
+- Forgot password.
+- Create account.
+- Logout.
+- Session management.
+
+Use real authentication infrastructure when configured.
+
+Never expose API keys or credentials in frontend code.
+
+Do not create fake authentication that pretends to verify real users.
+
+If authentication credentials are not configured, provide a clearly labelled local prototype authentication mode.
+
+==================================================
+7. ROLE-BASED DASHBOARDS
+==================================================
+
+Each role must have a different dashboard and different feature access.
+
+Do not show all features to all four users.
+
+A. ADMINISTRATOR DASHBOARD
+
+Purpose:
+Manage the application, producer groups, users, permissions and system-level monitoring.
+
+Features:
+
+1. Platform Overview.
+2. Producer Group Management.
+3. User and Role Management.
+4. Group Access Permissions.
+5. Order Overview.
+6. System Activity.
+7. Audit Log Monitoring.
+8. Integration Settings.
+9. Language Settings.
+10. Security Settings.
+11. Data Management.
+12. Application Configuration.
+
+Administrator dashboard should display:
+- Number of registered groups.
+- Number of registered users.
+- Active orders.
+- Orders awaiting reconciliation.
+- Open discrepancies.
+- Completed order closures.
+- Recent system activity.
+
+Use a rich navy, blue, violet and cyan design.
+
+B. TREASURER DASHBOARD
+
+Purpose:
+Manage financial records, evidence, discrepancies and settlement calculations.
+
+Features:
+
+1. Financial Overview.
+2. Order Expense Management.
+3. Receipt and Evidence Management.
+4. Transaction Matching.
+5. Discrepancy Centre.
+6. Correction Management.
+7. Settlement Simulator.
+8. Member-Wise Settlement.
+9. Payment Tracking.
+10. Digital Order Closure Passport.
+11. Financial Reports.
+12. Voice Expense Recording.
+
+Dashboard widgets:
+- Total revenue received.
+- Verified expenses.
+- Unverified expenses.
+- Disputed transactions.
+- Pending settlements.
+- Recently reviewed orders.
+
+Use emerald, forest green, mint and gold.
+
+C. GROUP REPRESENTATIVE DASHBOARD
+
+Purpose:
+Manage collective orders, production contributions and group approvals.
+
+Features:
+
+1. Group Overview.
+2. Order Management.
+3. Member Management.
+4. Contribution-to-Order Traceability.
+5. Member Contribution Confirmation.
+6. Production Quantity Tracking.
+7. Delivery Quantity Tracking.
+8. Evidence Completeness.
+9. Discrepancy Review.
+10. Settlement Approval.
+11. Group Allocation Rules.
+12. Order Closure.
+
+Dashboard widgets:
+- Active orders.
+- Completed orders.
+- Contributions awaiting confirmation.
+- Production quantity differences.
+- Discrepancies awaiting review.
+- Orders ready for closure.
+
+Use purple, coral, orange and soft pink.
+
+D. MEMBER DASHBOARD
+
+Purpose:
+Allow each member to record, confirm and understand their own contributions and settlements.
+
+Features:
+
+1. My Dashboard.
+2. My Orders.
+3. Record Contribution by Voice.
+4. My Contribution History.
+5. Confirm Contributions.
+6. Upload My Receipts.
+7. My Discrepancies.
+8. My Settlement.
+9. Payment Status.
+10. Voice Assistant.
+11. Notifications.
+12. My Order Statements.
+
+Members must not automatically access private financial records of other members.
+
+Dashboard widgets:
+- My active orders.
+- My recorded contributions.
+- Contributions awaiting confirmation.
+- My expenses.
+- My pending clarifications.
+- My approved settlements.
+- My pending payments.
+
+Use teal, sky blue, peach and lavender.
+
+==================================================
+8. CORE FEATURE IMPLEMENTATION
+==================================================
+
+All features must be connected to the same backend and database.
+
+FEATURE 1: VOICE ASSISTANT
+
+Create a persistent microphone interaction component.
+
+It should support:
+- Hindi.
+- Marathi.
+- Hinglish where supported.
+
+Users should be able to:
+- Record contributions.
+- Record expenses.
+- Confirm entries.
+- Explain discrepancies.
+- Ask about payments.
+- Request settlement explanations.
+
+Use speech-to-text and text-to-speech through a properly configured provider.
+
+Preferred initial provider: BHASHINI.
+
+Create a voice service abstraction so another supported provider can be configured if BHASHINI access is unavailable.
+
+Never claim a real speech API is connected unless it has been successfully configured and tested.
+
+Provide a clear fallback if an API is unavailable.
+
+Voice assistant responses should be natural, short and understandable.
+
+FEATURE 2: ORDER MANAGEMENT
+
+Create and edit collective orders.
+
+Fields:
+- Order ID.
+- Product name.
+- Customer reference.
+- Order date.
+- Delivery date.
+- Required quantity.
+- Unit.
+- Agreed order value.
+- Revenue received.
+- Delivery status.
+- Associated members.
+- Reconciliation status.
+
+Allow CSV import where practical.
+
+FEATURE 3: MEMBER CONTRIBUTION RECORDING
+
+Capture:
+- Member ID.
+- Order ID.
+- Contribution type.
+- Quantity.
+- Unit.
+- Financial value, if applicable.
+- Date.
+- Voice transcript.
+- Confirmation status.
+
+FEATURE 4: MEMBER CONTRIBUTION CONFIRMATION
+
+Allow members to confirm, dispute or request correction of their recorded contributions.
+
+Record:
+- Original entry.
+- Member response.
+- Proposed correction.
+- Review status.
+- Authorised decision.
+
+FEATURE 5: CONTRIBUTION-TO-ORDER TRACEABILITY
+
+Connect production records with:
+- Required quantity.
+- Produced quantity.
+- Accepted quantity.
+- Rejected quantity.
+- Delivered quantity.
+
+Identify quantity differences.
+
+Do not automatically blame members for production or delivery differences.
+
+FEATURE 6: EXPENSE AND RECEIPT MANAGEMENT
+
+Capture:
+- Expense category.
+- Amount.
+- Member.
+- Order.
+- Date.
+- Payment method.
+- Receipt.
+- Transaction reference.
+- Explanation.
+
+FEATURE 7: EVIDENCE-BASED TRANSACTION MATCHING
+
+Compare:
+- Spoken amount.
+- Entered amount.
+- OCR-extracted receipt amount.
+- Transaction reference.
+- Associated order.
+
+Show:
+- Matched.
+- Unmatched.
+- Mismatch.
+- Duplicate candidate.
+- Missing evidence.
+- Awaiting review.
+
+Do not claim that OCR alone independently authenticates a receipt.
+
+FEATURE 8: EVIDENCE COMPLETENESS CHECKER
+
+Create a configurable checklist for each order.
+
+Show which expenses:
+- Have evidence.
+- Have missing evidence.
+- Require an explanation.
+- Are awaiting review.
+
+FEATURE 9: DISCREPANCY DETECTION
+
+Detect:
+- Amount differences.
+- Missing records.
+- Duplicate candidates.
+- Quantity differences.
+- Member disagreements.
+- Incomplete payments.
+
+Each discrepancy must have a clear status and resolution workflow.
+
+FEATURE 10: DISPUTE AND CORRECTION HISTORY
+
+Maintain a permanent audit trail.
+
+Store:
+- Old value.
+- New value.
+- Reason.
+- Requesting user.
+- Approving user.
+- Timestamp.
+- Supporting evidence.
+
+Never silently overwrite a financial record.
+
+FEATURE 11: SETTLEMENT WHAT-IF SIMULATOR
+
+Allow authorised users to preview:
+- Equal distribution.
+- Quantity-based distribution.
+- Contribution-based distribution.
+- Custom approved formulas.
+
+Display a comparison table.
+
+Do not automatically approve any allocation method.
+
+Preserve the allocation rule used for the final settlement.
+
+FEATURE 12: TRANSPARENT SETTLEMENT RECONCILIATION
+
+Use deterministic calculations.
+
+Formula:
+
+Distributable amount =
+Revenue actually received
+- Verified expenses
+- Other approved deductions.
+
+Show:
+- Revenue received.
+- Expenses.
+- Unverified expenses.
+- Disputed items.
+- Remaining distributable amount.
+- Allocation method.
+- Member-wise settlement.
+- Amount already paid.
+- Outstanding payment.
+
+Ensure total allocations reconcile to the distributable amount, with any rounding adjustment clearly displayed.
+
+FEATURE 13: VOICE-BASED SETTLEMENT EXPLANATION
+
+Allow members to ask:
+- How much payment is pending?
+- Why is my settlement this amount?
+- Which contribution was included?
+- Is any expense still under review?
+
+The assistant must answer using authorised financial data.
+
+FEATURE 14: DIGITAL ORDER CLOSURE PASSPORT
+
+Generate a downloadable PDF containing:
+
+- Order information.
+- Member contributions.
+- Member confirmations.
+- Production quantities.
+- Expense records.
+- Evidence references.
+- Discrepancies.
+- Corrections.
+- Approval history.
+- Allocation rules.
+- Member settlements.
+- Payment statuses.
+- Order closure status.
+
+Generate a unique order reference.
+
+Clearly distinguish verified, unverified and disputed records.
+
+==================================================
+9. FINANCIAL CALCULATION ENGINE
+==================================================
+
+This is a critical requirement.
+
+Do not allow generative AI to calculate financial amounts.
+
+Implement a deterministic backend reconciliation engine in Python.
+
+Example order:
+
+Revenue received: ₹20,000.
+
+Expenses:
+- Raw materials: ₹5,000.
+- Packaging: ₹1,500.
+- Transportation: ₹500.
+- Other approved expenses: ₹1,000.
+
+Total verified expenses: ₹8,000.
+
+Remaining amount: ₹12,000.
+
+Create a sample group with five members.
+
+Allow different approved distribution rules.
+
+Ensure:
+- Calculations are reproducible.
+- Invalid values are rejected.
+- Negative settlements are handled explicitly.
+- Rounding is transparent.
+- Allocation totals reconcile.
+- Unresolved discrepancies are visible.
+- Unverified expenses are not silently included as verified expenses.
+
+==================================================
+10. DATABASE DESIGN
+==================================================
+
+Use PostgreSQL.
+
+Create tables for:
+
+1. users.
+2. groups.
+3. memberships.
+4. orders.
+5. order_items.
+6. order_members.
+7. contributions.
+8. member_confirmations.
+9. expenses.
+10. evidence_files.
+11. transaction_matches.
+12. discrepancies.
+13. corrections.
+14. approvals.
+15. allocation_rules.
+16. settlements.
+17. payments.
+18. audit_logs.
+19. notifications.
+20. voice_sessions.
+
+Every financial record must be linked to the appropriate order and member.
+
+Use foreign keys, indexes, validation and appropriate access restrictions.
+
+Use database migrations.
+
+Provide realistic seed data for the demonstration.
+
+==================================================
+11. VISUAL DESIGN FOR EVERY FEATURE
+==================================================
+
+Give every major feature its own visual identity.
+
+Do not make all feature screens look identical.
+
+Use the following combinations:
+
+Landing:
+Midnight blue + royal blue + violet + cyan.
+
+Login:
+Indigo + lavender + rose + cream.
+
+Admin:
+Navy + electric blue + purple.
+
+Treasurer:
+Emerald + forest green + gold.
+
+Representative:
+Purple + coral + orange.
+
+Member:
+Teal + sky blue + peach.
+
+Order Management:
+Blue + cyan + violet.
+
+Contribution Management:
+Green + yellow + orange.
+
+Member Confirmation:
+Mint + teal + lavender.
+
+Production Traceability:
+Olive + green + burnt orange.
+
+Expense Management:
+Navy + gold + beige.
+
+Evidence Management:
+Indigo + violet + silver.
+
+Discrepancy Centre:
+Crimson + coral + amber.
+
+Correction History:
+Slate + purple + blue.
+
+Settlement Simulator:
+Emerald + gold + deep purple.
+
+Settlement Dashboard:
+Green + cyan + cream.
+
+Voice Assistant:
+Purple + blue + pink.
+
+Order Passport:
+Navy + gold + silver + white.
+
+Use different background photography and subtle gradients for the individual sections.
+
+Maintain consistent typography, navigation and interaction patterns.
+
+Use animations sparingly:
+- Smooth page transitions.
+- Hover effects.
+- Microphone listening animation.
+- Progress indicators.
+- Chart transitions.
+- Confirmation feedback.
+
+Do not overuse animations.
+
+==================================================
+12. CHARTS AND DASHBOARDS
+==================================================
+
+Create functional dashboards with actual database-driven figures.
+
+Use charts for:
+- Revenue received.
+- Expense categories.
+- Order reconciliation status.
+- Member contribution quantities.
+- Pending settlements.
+- Discrepancy status.
+- Production versus delivery quantities.
+
+Use different colour combinations for charts.
+
+Every chart must use real application data or clearly labelled sample data.
+
+Do not show random statistics.
+
+Provide filters:
+- Date.
+- Order.
+- Group.
+- Member.
+- Status.
+
+Provide empty states when no data exists.
+
+==================================================
+13. REALISTIC DEMONSTRATION DATA
+==================================================
+
+Seed the application with:
+
+Producer Group:
+Sakhi Udyog Producer Group.
+
+Five fictional members:
+- Priya.
+- Neha.
+- Asha.
+- Meena.
+- Kavita.
+
+Three collective orders.
+
+Include:
+- Matching transactions.
+- One mismatched receipt.
+- One missing receipt.
+- One duplicate expense candidate.
+- One disputed member contribution.
+- One production quantity difference.
+- One completed settlement.
+- One pending settlement.
+
+Example Order HS-024:
+
+Revenue received: ₹20,000.
+
+Raw materials: ₹5,000.
+
+Packaging: ₹1,500.
+
+Transportation: ₹500.
+
+Other approved expenses: ₹1,000.
+
+Remaining amount: ₹12,000.
+
+All sample records must be labelled as demonstration data.
+
+Do not represent fictional records as actual customer or SHG data.
+
+==================================================
+14. AUTHENTICATION AND SECURITY
+==================================================
+
+Implement:
+- Secure authentication.
+- Role-based access control.
+- Protected routes.
+- Session management.
+- Input validation.
+- Secure file uploads.
+- File type and size validation.
+- API key protection.
+- Audit logging.
+- Appropriate privacy controls.
+
+Role permissions must be enforced by the backend, not merely hidden in the frontend.
+
+Members should access only authorised records.
+
+Treasurers should manage financial records.
+
+Representatives should manage orders, member confirmations and authorised approvals.
+
+Administrators should manage platform configuration and user permissions.
+
+Never expose private keys or secrets in client-side JavaScript.
+
+Create a .env.example file.
+
+Never commit actual credentials.
+
+==================================================
+15. VOICE ERROR HANDLING
+==================================================
+
+Implement the following behaviours.
+
+Background noise:
+Ask the user to repeat the unclear section.
+
+Different accents:
+Use supported multilingual recognition and ask for confirmation when needed.
+
+Mixed languages:
+Accept Hindi-English and Marathi-English combinations where supported.
+
+Misheard amounts:
+Read the amount back before saving.
+
+Unclear member name:
+Ask the user to select or confirm the member.
+
+Poor network:
+Preserve confirmed entries locally where feasible and synchronise later.
+
+Low confidence:
+Do not save a financial transaction until it has been confirmed.
+
+Duplicate submission:
+Use idempotency checks to avoid creating duplicate records during retries.
+
+The system must never guess a financial amount.
+
+==================================================
+16. APPLICATION PERFORMANCE AND RESPONSIVENESS
+==================================================
+
+The application must work on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Android smartphones.
+- iPhones.
+
+Prioritise mobile usability because the primary users may use smartphones.
+
+Requirements:
+- Responsive layouts.
+- Touch-friendly controls.
+- Readable text.
+- Optimised images.
+- Efficient API requests.
+- Loading states.
+- Error states.
+- Offline-pending indicators where supported.
+- Accessible forms.
+- Clear navigation.
+
+==================================================
+17. REQUIRED PROJECT STRUCTURE
+==================================================
+
+Organise the code cleanly.
+
+Recommended structure:
+
+frontend/
+  src/
+    components/
+    pages/
+    layouts/
+    services/
+    hooks/
+    voice/
+    assets/
+    styles/
+
+backend/
+  app/
+    api/
+    models/
+    schemas/
+    services/
+    reconciliation/
+    voice/
+    security/
+
+database/
+  schema.sql
+  seed_data.sql
+
+tests/
+  test_voice.py
+  test_matching.py
+  test_settlement.py
+
+documentation/
+  architecture.md
+  workflow.md
+  testing.md
+
+README.md
+.env.example
+
+Keep components reusable and business logic separate from UI code.
+
+==================================================
+18. TESTING REQUIREMENTS
+==================================================
+
+Test the complete workflow.
+
+TEST 1:
+Record a correct expense through voice.
+
+Expected: Entry is extracted, read back and saved after confirmation.
+
+TEST 2:
+Mishear an amount.
+
+Expected: System asks for clarification.
+
+TEST 3:
+Upload a matching receipt.
+
+Expected: Entry and receipt are marked consistent.
+
+TEST 4:
+Upload a receipt with a different amount.
+
+Expected: Discrepancy is created.
+
+TEST 5:
+Member disputes a contribution.
+
+Expected: Dispute is recorded and sent for review.
+
+TEST 6:
+Correct an expense.
+
+Expected: Original and corrected values remain in the audit history.
+
+TEST 7:
+Simulate settlement allocation.
+
+Expected: Correct preview for each allocation method.
+
+TEST 8:
+Approve a settlement.
+
+Expected: Member-wise statements are generated.
+
+TEST 9:
+Generate Order Passport.
+
+Expected: PDF contains the correct order and financial information.
+
+TEST 10:
+Access another role's restricted information.
+
+Expected: Backend rejects unauthorised access.
+
+TEST 11:
+Submit the same transaction twice.
+
+Expected: Duplicate submission is prevented or flagged.
+
+TEST 12:
+Interrupt network connectivity.
+
+Expected: Pending records are clearly identified and synchronised safely when connectivity returns.
+
+==================================================
+19. IMPORTANT IMPLEMENTATION RULES
+==================================================
+
+Follow these rules throughout development.
+
+1. Do not create a static website.
+2. Do not create only a UI design.
+3. Do not create non-functional buttons.
+4. Do not use unrelated dummy information.
+5. Do not create disconnected dashboards.
+6. Do not show the same features to every role.
+7. Do not automatically open the Admin dashboard.
+8. Do not use one colour scheme for the entire website.
+9. Do not reuse the same background image for every feature.
+10. Do not use generic abstract images when realistic contextual photography is required.
+11. Do not fabricate speech API integrations.
+12. Do not fabricate payment gateway integrations.
+13. Do not invent financial records.
+14. Do not let AI independently calculate settlements.
+15. Do not silently modify financial entries.
+16. Do not allow unapproved settlement rules.
+17. Do not expose member information to unauthorised users.
+18. Do not claim the application is production-ready without testing.
+19. Do not leave major screens empty.
+20. Do not change the core problem statement.
+
+Every button must perform its intended action.
+
+Every form must validate its data.
+
+Every feature must connect to the shared database.
+
+Every financial operation must produce consistent results.
+
+==================================================
+20. DEVELOPMENT EXECUTION INSTRUCTIONS
+==================================================
+
+Build the project in stages, but continue until the entire application is implemented.
+
+STAGE 1:
+Set up the project, landing page, branding, image assets and colour system.
+
+STAGE 2:
+Implement login selection, authentication and separate role dashboards.
+
+STAGE 3:
+Implement groups, members and order management.
+
+STAGE 4:
+Implement voice assistant, speech recognition and spoken responses.
+
+STAGE 5:
+Implement contribution recording, member confirmation and production traceability.
+
+STAGE 6:
+Implement expense records, receipt uploads and OCR.
+
+STAGE 7:
+Implement evidence matching, evidence completeness and discrepancy detection.
+
+STAGE 8:
+Implement corrections, disputes and approval history.
+
+STAGE 9:
+Implement the settlement engine and What-If Simulator.
+
+STAGE 10:
+Implement the Digital Order Closure Passport.
+
+STAGE 11:
+Connect every screen to the database and test all role permissions.
+
+STAGE 12:
+Test the complete end-to-end workflow and prepare deployment documentation.
+
+Do not stop after generating the landing page.
+
+Do not stop after generating the dashboard.
+
+Continue implementing the remaining screens, backend, database, calculations and workflows.
+
+If the project becomes too large for one generation, maintain the existing architecture and continue in logical stages without deleting completed work.
+
+Before finishing, perform a complete application review.
+
+Check:
+- Every route.
+- Every login role.
+- Every feature.
+- Every button.
+- Every form.
+- Every database operation.
+- Every calculation.
+- Every voice interaction.
+- Every PDF export.
+- Every permission.
+
+Fix errors instead of merely describing them.
+
+==================================================
+21. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The application will be considered functionally complete for the hackathon prototype only when:
+
+1. The landing page works.
+2. Login selection works.
+3. Four different role dashboards work.
+4. Role permissions are enforced.
+5. Groups and members can be managed.
+6. Collective orders can be created.
+7. Contributions can be recorded.
+8. Members can confirm or dispute contributions.
+9. Production quantities can be reconciled.
+10. Expenses can be recorded.
+11. Receipts can be uploaded.
+12. Evidence can be matched.
+13. Discrepancies can be detected.
+14. Corrections can be audited.
+15. Settlement methods can be previewed.
+16. Financial calculations are accurate.
+17. Member-wise statements can be generated.
+18. Voice explanations work through a configured provider.
+19. Order Passports can be downloaded.
+20. The complete order workflow can be demonstrated without broken or disconnected features.
+
+The finished product must look like a polished, modern, professionally designed Indian financial technology application.
+
+It must be visually rich, colourful, realistic, responsive and genuinely functional.
+
+# FINAL INSTRUCTION
+
+Build HisaabSaathi as a complete voice-first financial reconciliation platform.
+
+Prioritise functional correctness, financial accuracy, member trust, realistic Indian imagery, distinctive multi-colour UI/UX and a complete end-to-end workflow.
+
+Do not change the selected problem.
+
+Do not remove the differentiating features.
+
+Do not replace the product with a generic accounting dashboard.
+
+Deliver the actual working application, its database integration, role-based dashboards, voice interaction, reconciliation engine, reports and documentation.

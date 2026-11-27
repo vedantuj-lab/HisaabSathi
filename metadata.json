@@ -1,0 +1,6 @@
+{
+  "name": "HisaabSaathi",
+  "description": "Voice-first evidence-based financial reconciliation platform for women-led Self-Help Groups and Producer Groups across India.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,22 @@
+services:
+  hisaabsaathi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hisaabsaathi
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      BHASHINI_API_KEY: ${BHASHINI_API_KEY:-}
+      BHASHINI_USER_ID: ${BHASHINI_USER_ID:-}
+      BHASHINI_PIPELINE_ID: ${BHASHINI_PIPELINE_ID:-}
+      GOOGLE_SPEECH_API_KEY: ${GOOGLE_SPEECH_API_KEY:-}
+    volumes:
+      - hisaabsaathi_data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  hisaabsaathi_data:

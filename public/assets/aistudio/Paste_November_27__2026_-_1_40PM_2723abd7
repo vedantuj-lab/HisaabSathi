@@ -1,0 +1,1027 @@
+You are an expert full-stack developer, product designer, UI/UX specialist, financial workflow architect and application quality engineer.
+
+Your task is to thoroughly improve and refine my existing website:
+
+HISAABSAATHI – Voice-First Evidence-Based Financial Reconciliation for Women-Led Producer Groups.
+
+Tagline: Every Contribution Counts. Every Transaction Is Accounted For.
+
+IMPORTANT:
+Do not create a new unrelated website.
+Do not replace the existing product concept.
+Do not remove the important business logic or core features.
+Do not unnecessarily increase the number of features.
+Inspect the existing project, identify its current structure and functionality, and improve the existing application.
+
+The final result must look like a realistic, polished, professional and interactive real-world financial reconciliation platform.
+
+==================================================
+1. PRODUCT PURPOSE
+==================================================
+
+HisaabSaathi helps women-led Self-Help Groups, Producer Groups and small collective businesses reconcile the finances of completed collective customer orders.
+
+It helps groups:
+- Record collective orders.
+- Record individual member contributions.
+- Confirm or dispute contributions.
+- Track production and delivery quantities.
+- Record expenses.
+- Upload receipts and supporting evidence.
+- Match recorded transactions with evidence.
+- Detect discrepancies.
+- Maintain correction history.
+- Compare settlement allocation methods.
+- Approve member-wise settlements.
+- Track payments.
+- Generate a Digital Order Closure Passport.
+
+The platform is not a generic accounting application, marketplace, lending platform or inventory management system.
+
+Its central purpose is transparent, evidence-based financial reconciliation of collective orders.
+
+Preserve this scope.
+
+==================================================
+2. FIRST: INSPECT THE EXISTING WEBSITE
+==================================================
+
+Before making changes:
+
+1. Inspect all existing pages and components.
+2. Inspect all four role dashboards.
+3. Inspect the navigation menus.
+4. Identify repeated or overlapping features.
+5. Identify empty sections and poorly displayed components.
+6. Identify nonfunctional buttons.
+7. Identify inconsistent financial figures.
+8. Identify broken or missing images.
+9. Identify inconsistent layouts and colour usage.
+10. Identify features that display unnecessary technical descriptions.
+11. Identify prototype-only functions and integrations that are not configured.
+
+Do not delete existing working functionality without understanding its purpose.
+
+Prepare the existing application for a complete refinement rather than rebuilding everything from scratch.
+
+==================================================
+3. DESIGN DIRECTION
+==================================================
+
+The website must look modern, premium, attractive, realistic and professional.
+
+It must not look like a basic admin template.
+
+Improve the website using:
+- Modern card layouts.
+- Attractive typography.
+- Professional spacing.
+- Subtle shadows.
+- Rounded cards.
+- Clear visual hierarchy.
+- Beautiful navigation.
+- Smooth hover effects.
+- Subtle animations.
+- Interactive charts.
+- Meaningful icons.
+- High-quality contextual photographs.
+- Responsive layouts.
+
+Avoid:
+- Excessive gradients.
+- Too many unnecessary cards.
+- Huge empty spaces.
+- Overloaded dashboards.
+- Tiny text.
+- Unnecessary technical descriptions.
+- Repeated photographs.
+- Random decorative elements.
+- Excessive animations.
+- Unrelated charts.
+
+The design must support actual usability and explanation of the prototype.
+
+==================================================
+4. COLOUR SYSTEM – IMPORTANT
+==================================================
+
+Retain the existing rich multi-colour design.
+
+Use a variety of shades from:
+
+Blues:
+Navy, midnight blue, royal blue, electric blue, sky blue, cyan, powder blue and steel blue.
+
+Purples:
+Deep purple, violet, lavender, lilac, plum and indigo.
+
+Greens:
+Emerald, forest green, mint, sage, olive, teal and lime.
+
+Yellow and Orange:
+Amber, gold, mustard, peach, coral, burnt orange and tangerine.
+
+Reds and Pinks:
+Crimson, burgundy, rose, magenta, dusty pink and blush.
+
+Neutrals:
+Black, charcoal, slate, grey, silver, white, cream, beige and brown.
+
+Use attractive combinations across different pages.
+
+Maintain the role-specific visual identities:
+
+Administrator:
+Navy, electric blue, violet and cyan.
+
+Treasurer:
+Emerald, forest green, mint and gold.
+
+Group Representative:
+Purple, coral, orange and lavender.
+
+Member:
+Teal, sky blue, peach and soft lavender.
+
+Different feature pages should have their own visual identity while remaining part of the same application.
+
+IMPORTANT COLOUR DESCRIPTION CORRECTION:
+
+Do not write descriptions such as:
+- Blue and Cyan – Order Inflow Tracking.
+- Emerald, Sky, Amber and Violet – Expense Verification.
+- Olive, Emerald and Burnt Orange – Production Tracking.
+- Teal, Coral and Crimson – Member Contributions.
+
+Remove all sentences that simply list the colours used in the design.
+
+Do not remove the actual colours from the interface.
+
+Instead, use the following consistent colour meanings in charts, progress bars and status indicators:
+
+Blue = Agreed Order Value.
+Cyan = Revenue Actually Received.
+Green = Verified or Approved.
+Amber = Awaiting Review.
+Orange = Partial Completion or Quantity Difference.
+Red = Disputed or Unresolved.
+Purple = Pending Approval.
+Grey = Not Yet Recorded or Unavailable.
+
+Use a small legend beside or below each relevant chart.
+
+Every colour used to communicate data must have a clear meaning.
+
+Always add text labels or icons alongside colours.
+
+Do not use colour alone to communicate important financial or approval information.
+
+Examples:
+
+Revenue Chart:
+Blue – Agreed Order Value.
+Cyan – Revenue Received.
+
+Expense Verification:
+Green – Verified.
+Amber – Awaiting Review.
+Red – Disputed.
+
+Production:
+Green – Accepted.
+Orange – Quantity Difference.
+Grey – Not Recorded.
+
+Approval:
+Purple – Pending Approval.
+Green – Approved.
+Red – Disputed.
+
+Keep legends compact and consistent.
+
+==================================================
+5. PHOTOGRAPHS AND BACKGROUND IMAGES
+==================================================
+
+Improve the existing photographs and image presentation.
+
+Use realistic contextual photographs showing:
+- Indian women entrepreneurs.
+- Women working in producer groups.
+- Small manufacturing activities.
+- Packaging and labelling.
+- Financial record keeping.
+- Group discussions.
+- Receipt checking.
+- Product preparation.
+- Collective order management.
+
+Use different photographs for:
+
+1. Landing page.
+2. Role selection page.
+3. Administrator dashboard.
+4. Treasurer dashboard.
+5. Group Representative dashboard.
+6. Member dashboard.
+7. Collective Orders.
+8. Contributions.
+9. Member Confirmation.
+10. Production Traceability.
+11. Expense Management.
+12. Evidence and OCR.
+13. Discrepancy Centre.
+14. Correction History.
+15. Settlement Simulator.
+16. Settlements and Payments.
+17. Voice Assistant.
+18. Digital Order Passport.
+
+Do not reuse the same photograph on every feature page.
+
+Use suitable overlays so text remains readable.
+
+Do not put busy photographs directly behind important tables, forms or financial values.
+
+Avoid broken image links and generic abstract backgrounds.
+
+Use reliable image sources or locally stored assets.
+
+==================================================
+6. LANDING PAGE IMPROVEMENTS
+==================================================
+
+Keep the existing HisaabSaathi brand and tagline.
+
+Improve the landing page with:
+
+A. Navigation:
+- Home.
+- About.
+- How It Works.
+- Features.
+- Impact.
+- Contact.
+- Sign In.
+- Get Started.
+
+B. Hero Section:
+Headline:
+Every Contribution Counts. Every Transaction Is Accounted For.
+
+Description:
+A voice-first financial reconciliation assistant helping women-led producer groups verify collective orders, resolve discrepancies and manage transparent settlements.
+
+Buttons:
+- Get Started.
+- Explore How It Works.
+
+Use a realistic photographic background and a polished product preview.
+
+C. Product Preview:
+Show a compact example of:
+- A collective order.
+- A recorded contribution.
+- A verified expense.
+- A pending discrepancy.
+- A settlement summary.
+
+Do not overload the hero with too many numbers.
+
+D. How It Works:
+Show the actual product workflow:
+
+Create Order → Record Contributions → Verify Expenses → Resolve Discrepancies → Approve Settlement → Generate Order Passport.
+
+E. Core Differentiators:
+Show only the most important capabilities:
+- Voice-First Recording.
+- Member Confirmation.
+- Evidence-Based Reconciliation.
+- Transparent Settlement.
+- Digital Order Closure Passport.
+
+F. Role Overview:
+Introduce the four roles.
+
+G. Final Call to Action:
+Choose Your Role and Get Started.
+
+==================================================
+7. ROLE SELECTION AND LOGIN
+==================================================
+
+Preserve the four separate roles.
+
+The user must explicitly choose a role before logging in.
+
+Never automatically open the Administrator dashboard.
+
+Roles:
+
+1. Administrator.
+2. Treasurer.
+3. Group Representative.
+4. Member.
+
+Improve the role selection page with:
+- Four attractive image cards.
+- Clear role descriptions.
+- Different colour identities.
+- Clear selected-state indication.
+- Separate login forms for each role.
+
+Improve authentication screens with:
+- Sign In.
+- Create Account, where enabled.
+- Forgot Password, where configured.
+- Password visibility toggle.
+- Form validation.
+- Clear error messages.
+- Loading states.
+- Success messages.
+
+Clearly distinguish real authentication from local prototype authentication.
+
+Do not display prefilled demo credentials as real accounts.
+
+==================================================
+8. FEATURE CONSOLIDATION
+==================================================
+
+Simplify navigation without removing the underlying functionality.
+
+ADMINISTRATOR:
+
+Keep:
+- Admin Overview.
+- Groups and User Management.
+- Group Access and Permissions.
+- Order Oversight.
+- Discrepancy Monitoring.
+- Correction and Audit History.
+- Order Passport Oversight.
+- System Settings.
+
+Do not give the Administrator unnecessary duplicate order creation screens.
+
+The Administrator should have oversight and configuration permissions.
+
+TREASURER:
+
+Keep:
+- Financial Overview.
+- Expenses and Evidence.
+- Discrepancy Centre.
+- Correction History.
+- Settlement Simulator.
+- Settlements and Payments.
+- Order Passport.
+
+Combine expense recording and receipt verification into one workspace.
+
+Inside that workspace use clear tabs:
+- All Expenses.
+- Verified.
+- Awaiting Review.
+- Disputed.
+- Missing Evidence.
+
+Keep Settlement Simulator and Settlements & Payments separate because they perform different jobs.
+
+GROUP REPRESENTATIVE:
+
+Keep:
+- Group Overview.
+- Orders.
+- Contributions and Confirmations.
+- Production Traceability.
+- Discrepancy Review.
+- Corrections.
+- Settlement Approval.
+- Order Passport.
+
+Combine Voice Contributions and Member Confirmations into a single Contribution Management workspace.
+
+Inside it use:
+- Record Contribution.
+- Awaiting Confirmation.
+- Confirmed.
+- Disputed.
+
+MEMBER:
+
+Keep:
+- My Dashboard.
+- My Orders.
+- My Contributions.
+- My Confirmations.
+- My Receipts.
+- My Discrepancies.
+- My Settlement.
+- My Order Statements.
+- Voice Assistant.
+
+Only display the member's own private financial records.
+
+Do not display other members' private financial information.
+
+==================================================
+9. DASHBOARD IMPROVEMENTS
+==================================================
+
+Every role must have a separate dashboard.
+
+Do not use the same dashboard for all roles.
+
+ADMINISTRATOR DASHBOARD:
+
+Display:
+- Total Groups.
+- Total Members.
+- Active Orders.
+- Orders Awaiting Reconciliation.
+- Open Discrepancies.
+- Completed Orders.
+
+Add a compact chart showing overall order status.
+
+Add a recent system activity section.
+
+TREASURER DASHBOARD:
+
+Display:
+- Revenue Received.
+- Verified Expenses.
+- Expenses Awaiting Review.
+- Disputed Transactions.
+- Distributable Surplus.
+- Pending Member Payments.
+
+Add:
+- Revenue Received vs Agreed Order Value.
+- Expense Verification Summary.
+- Recent Financial Activity.
+
+GROUP REPRESENTATIVE DASHBOARD:
+
+Display:
+- Active Orders.
+- Contributions Awaiting Confirmation.
+- Confirmed Contributions.
+- Production Differences.
+- Discrepancies Awaiting Review.
+- Orders Ready for Closure.
+
+Add a compact order progress section.
+
+MEMBER DASHBOARD:
+
+Display:
+- My Active Orders.
+- My Contributions.
+- My Pending Confirmations.
+- My Submitted Receipts.
+- My Open Disputes.
+- My Settlement Status.
+
+Do not show platform-wide financial analytics to ordinary members.
+
+Keep dashboards clean and useful.
+
+Use only the most important charts.
+
+==================================================
+10. ORDER MANAGEMENT
+==================================================
+
+Create a polished Collective Order Management screen.
+
+Display:
+- Order ID.
+- Product.
+- Buyer.
+- Agreed Quantity.
+- Agreed Order Value.
+- Revenue Received.
+- Delivery Status.
+- Reconciliation Status.
+
+Include:
+- Create Order.
+- Edit Order.
+- View Order.
+- Import CSV, if functional.
+- Order Search.
+- Status Filter.
+
+Show an order summary when a row is selected.
+
+Do not create duplicate order management screens for every role.
+
+Use permissions to determine which actions each role can perform.
+
+==================================================
+11. CONTRIBUTION MANAGEMENT
+==================================================
+
+Create one clear contribution workspace.
+
+Display:
+- Member Name.
+- Order ID.
+- Contribution Type.
+- Quantity.
+- Estimated Value, where applicable.
+- Recording Date.
+- Confirmation Status.
+
+Allow:
+- Recording a contribution.
+- Recording through voice.
+- Confirming a contribution.
+- Disputing a contribution.
+- Requesting correction.
+
+Use three clearly separated sections:
+
+Confirmed.
+Awaiting Confirmation.
+Disputed.
+
+Every member must be able to confirm or dispute their own recorded contribution.
+
+The Group Representative must be able to review the confirmation status.
+
+==================================================
+12. PRODUCTION TRACEABILITY
+==================================================
+
+Improve the Production Traceability page.
+
+Display:
+- Required Quantity.
+- Produced Quantity.
+- Accepted Quantity.
+- Rejected Quantity.
+- Delivered Quantity.
+
+Use compact progress indicators.
+
+Include a clear explanation for quantity differences.
+
+Example:
+
+Required: 200 boxes.
+Produced: 205 boxes.
+Accepted: 196 boxes.
+Rejected: 9 boxes.
+Delivered: 196 boxes.
+
+Clearly explain why the quantities differ.
+
+Do not attribute quantity differences to individual members without supporting evidence.
+
+Avoid excessive empty space.
+
+==================================================
+13. EXPENSES AND EVIDENCE
+==================================================
+
+Create one complete Expense and Evidence workspace.
+
+Display:
+- Expense Category.
+- Amount.
+- Paid By.
+- Order.
+- Payment Method.
+- Transaction Reference.
+- Receipt.
+- Verification Status.
+
+Allow users to:
+- Record an expense.
+- Upload a receipt.
+- View receipt details.
+- Review OCR-extracted information.
+- Compare recorded amount and receipt amount.
+- Add an explanation.
+- Submit clarification.
+
+Use tabs:
+- All.
+- Verified.
+- Awaiting Review.
+- Disputed.
+- Missing Evidence.
+
+OCR must not automatically approve a transaction.
+
+The Treasurer must be able to review and confirm important financial records.
+
+==================================================
+14. DISCREPANCY CENTRE
+==================================================
+
+Create a clean Discrepancy Centre.
+
+Display:
+- Amount Mismatch.
+- Missing Receipt.
+- Duplicate Candidate.
+- Member Dispute.
+- Quantity Difference.
+
+Each discrepancy should show:
+- Order ID.
+- Member or expense reference.
+- Issue description.
+- Amount or quantity involved.
+- Current status.
+- Required action.
+
+Use simple actions:
+- View Details.
+- Submit Clarification.
+- Review Evidence.
+- Approve Resolution.
+- Reject Resolution, where authorised.
+
+Group similar issues and avoid unnecessarily repeating the same information across cards.
+
+Do not mark unresolved discrepancies as resolved automatically.
+
+==================================================
+15. CORRECTION HISTORY
+==================================================
+
+Preserve original transaction values.
+
+Every correction must show:
+- Original Value.
+- Updated Value.
+- Reason.
+- Requested By.
+- Approved By.
+- Date and Time.
+- Evidence Reference.
+
+Do not silently overwrite financial information.
+
+Improve the audit log with a clear timeline.
+
+==================================================
+16. SETTLEMENT SIMULATOR
+==================================================
+
+Keep this feature as one of the most important differentiators.
+
+Allow comparison of:
+
+- Equal Distribution.
+- Quantity-Based Share.
+- Contribution-Value Share.
+- Custom Group-Approved Rule.
+
+Show:
+- Distributable Surplus.
+- Member-Wise Allocation.
+- Total Allocation.
+- Selected Rule.
+- Approval Status.
+
+The system must calculate the amounts using deterministic backend logic.
+
+AI must never independently decide the settlement formula.
+
+Require authorised approval before finalising a settlement.
+
+Make it easy to compare methods without displaying excessive financial information.
+
+==================================================
+17. SETTLEMENTS AND PAYMENTS
+==================================================
+
+Keep this separate from the Settlement Simulator.
+
+Display:
+- Member.
+- Approved Amount.
+- Amount Paid.
+- Outstanding Amount.
+- Payment Method.
+- Payment Reference.
+- Payment Status.
+
+Allow the Treasurer to record a payment.
+
+Display clear statuses:
+- Approved.
+- Partially Paid.
+- Paid.
+- Pending.
+
+Ensure that the payment total never exceeds the approved settlement amount without an explicitly authorised adjustment.
+
+==================================================
+18. DIGITAL ORDER CLOSURE PASSPORT
+==================================================
+
+Improve the Order Passport into a professional financial statement.
+
+Include:
+
+1. Group Information.
+2. Order Information.
+3. Agreed Order Value.
+4. Revenue Actually Received.
+5. Verified Expenses.
+6. Unverified Expenses.
+7. Disputed Expenses.
+8. Distributable Surplus.
+9. Member Contributions.
+10. Production and Delivery Summary.
+11. Discrepancies.
+12. Corrections.
+13. Allocation Rule.
+14. Member-Wise Settlement.
+15. Approval History.
+16. Payment Status.
+17. Final Closure Status.
+
+Add a clear Download PDF button.
+
+The document must be readable, professional and suitable for record keeping.
+
+Do not mark an order fully verified if unresolved discrepancies remain.
+
+Where group policy permits closure with exceptions, disclose those exceptions clearly.
+
+==================================================
+19. VOICE ASSISTANT
+==================================================
+
+Improve the voice assistant interface.
+
+Support:
+- Hindi.
+- Marathi.
+- Hinglish where supported.
+
+The interface must include:
+
+- Language Selector.
+- Large Microphone Button.
+- Listening Status.
+- Processing Status.
+- Captured Speech Text.
+- Editable Transcription.
+- Confirmation Button.
+- Cancel Button.
+- Assistant Response.
+
+Example:
+
+User:
+"Order HS-024 mein 500 rupay transport kharch hua."
+
+Assistant:
+"Order HS-024 ke liye ₹500 transport expense record karna hai. Kya yeh sahi hai?"
+
+User confirms.
+
+Assistant:
+"Expense entry record ho gayi. Receipt upload karna chahengi?"
+
+Always confirm extracted amounts before saving.
+
+If speech recognition fails, display a clear error.
+
+Do not claim that BHASHINI, Gemini or another external service is connected if it has not been configured and tested.
+
+Show the actual provider and connection state.
+
+If a local fallback is used, label it honestly.
+
+==================================================
+20. DATA CONSISTENCY – CRITICAL
+==================================================
+
+All roles must read from the same underlying order and financial records.
+
+The same order must never display different financial totals simply because the user changes roles.
+
+Use one shared source of truth.
+
+Example Order HS-024:
+
+Revenue Actually Received: ₹20,000.
+
+Verified Expenses:
+Raw Materials: ₹5,000.
+Packaging: ₹1,500.
+Transportation: ₹500.
+Other Approved Expenses: ₹1,000.
+
+Total Verified Expenses: ₹8,000.
+
+Distributable Surplus: ₹12,000.
+
+Formula:
+
+Distributable Surplus =
+Revenue Actually Received
+- Verified Expenses
+- Other Approved Deductions.
+
+Do not treat agreed order value as money received.
+
+Do not include unverified or disputed expenses as verified expenses.
+
+Keep the same financial totals across:
+- Treasurer Dashboard.
+- Group Representative Dashboard.
+- Member Order Statements, where order-level information is authorised.
+- Order Passport.
+- Settlement Simulator.
+
+A member may have restricted access to other members' private information, but shared order-level totals must remain consistent.
+
+Add automated checks to verify that totals reconcile.
+
+Use clear labels for:
+- Agreed.
+- Received.
+- Verified.
+- Unverified.
+- Disputed.
+- Approved.
+- Paid.
+- Outstanding.
+
+==================================================
+21. SAMPLE DATA
+==================================================
+
+Preserve the existing Sakhi Udyog Producer Group demonstration environment.
+
+Use five fictional members:
+- Priya.
+- Neha.
+- Asha.
+- Meena.
+- Kavita.
+
+Use three demonstration orders.
+
+Keep realistic sample records for:
+- Contributions.
+- Member confirmations.
+- Expenses.
+- Receipts.
+- Matching records.
+- Discrepancies.
+- Corrections.
+- Settlements.
+- Payments.
+
+Clearly label all fictional records as demonstration data.
+
+Do not introduce large quantities of random records.
+
+Use a small, understandable dataset that can be explained during a prototype demonstration.
+
+==================================================
+22. SECURITY AND ROLE PERMISSIONS
+==================================================
+
+Keep four distinct roles.
+
+Administrator:
+Platform configuration and oversight.
+
+Treasurer:
+Expense verification, reconciliation and payment management.
+
+Group Representative:
+Orders, contributions, production and authorised approvals.
+
+Member:
+Own contributions, receipts, confirmations and settlements.
+
+Enforce permissions on the backend, not only by hiding buttons.
+
+A member must not be able to access another member's private financial information.
+
+Do not expose secrets or API keys in frontend code.
+
+==================================================
+23. RESPONSIVENESS AND ACCESSIBILITY
+==================================================
+
+Ensure the website works properly on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Improve:
+- Navigation.
+- Sidebar behaviour.
+- Form spacing.
+- Table responsiveness.
+- Button sizes.
+- Font readability.
+- Contrast.
+- Loading states.
+- Empty states.
+- Error states.
+
+Use text labels and icons alongside status colours.
+
+==================================================
+24. FUNCTIONALITY REQUIREMENTS
+==================================================
+
+Do not create buttons that only look functional.
+
+Every important action must work.
+
+Test:
+- Creating an order.
+- Recording a contribution.
+- Confirming a contribution.
+- Disputing a contribution.
+- Recording an expense.
+- Uploading a receipt.
+- Reviewing OCR results.
+- Flagging mismatches.
+- Resolving discrepancies.
+- Recording corrections.
+- Simulating settlements.
+- Approving allocation rules.
+- Recording payments.
+- Generating the Order Passport PDF.
+- Switching roles.
+- Enforcing role permissions.
+
+If a feature depends on an external API that is not configured, clearly identify the limitation.
+
+Do not fabricate a successful API response.
+
+==================================================
+25. FINAL QUALITY CHECK
+==================================================
+
+Before considering the update complete, verify:
+
+1. The landing page looks professional.
+2. The role selection page works.
+3. All four roles have distinct dashboards.
+4. The navigation is simplified.
+5. Duplicate screens are consolidated.
+6. Important features remain functional.
+7. The dashboards are not overloaded.
+8. Empty spaces are reduced appropriately.
+9. The photographs are relevant and varied.
+10. Colour-name design descriptions are removed.
+11. The chart legend meanings are consistent.
+12. Every data colour has a text label or icon.
+13. Financial totals match across roles.
+14. Member privacy is maintained.
+15. The voice assistant has clear interaction states.
+16. Prototype and external integration status is honest.
+17. The Order Passport is professional.
+18. All important buttons and forms work.
+19. The application is responsive.
+20. The complete order reconciliation workflow works end to end.
+
+==================================================
+26. FINAL INSTRUCTION
+==================================================
+
+Do not add unnecessary features.
+
+Do not increase the amount of data simply to make the website look full.
+
+Do not create complicated dashboards.
+
+Do not remove the product's important differentiators.
+
+Do not redesign every page in an unrelated style.
+
+Do not replace working functionality with static mockups.
+
+Prioritise:
+- Visual quality.
+- Ease of understanding.
+- Data accuracy.
+- Functional consistency.
+- Role-specific experience.
+- Professional presentation.
+- Real-world usability.
+
+The final website must look like a polished, practical and realistic product that can be clearly explained in a short hackathon prototype demonstration.
+
+Make the improvements directly in the existing project, preserve working components, and verify the complete application after making changes.

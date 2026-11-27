@@ -1,0 +1,730 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection health check document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // --- Global Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdminEmail() {
+      return isSignedIn() && request.auth.token.email == 'vedantuj@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isBootstrapAdminEmail() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function orderExists(orderId) {
+      return exists(/databases/$(database)/documents/orders/$(orderId));
+    }
+
+    function getOrder(orderId) {
+      return get(/databases/$(database)/documents/orders/$(orderId)).data;
+    }
+
+    function isOrderOwner(orderId) {
+      return isSignedIn() && orderExists(orderId) && getOrder(orderId).ownerUid == request.auth.uid;
+    }
+
+    function isOrderOpen(orderId) {
+      return orderExists(orderId) && getOrder(orderId).reconciliationStatus != 'closed';
+    }
+
+    function isGroupOwner(groupId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/groups/$(groupId)) &&
+        get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'groupId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'groupId', 'memberId', 'preferredLanguage', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role in ['admin', 'treasurer', 'representative', 'member']
+        && data.groupId is string && data.groupId.size() >= 1 && data.groupId.size() <= 128
+        && (!('memberId' in data) || (data.memberId is string && data.memberId.size() <= 128))
+        && (!('preferredLanguage' in data) || (data.preferredLanguage in ['hi-IN', 'mr-IN', 'en-IN', 'hinglish']))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['uid', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'upiHandle', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && (!('email' in data) || (data.email is string && data.email.size() <= 180))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20))
+        && (!('upiHandle' in data) || (data.upiHandle is string && data.upiHandle.size() <= 100))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroup(data) {
+      return data.keys().hasAll(['id', 'name', 'location', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'name', 'location', 'registrationCode', 'ownerUid', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 160
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 160
+        && (!('registrationCode' in data) || (data.registrationCode is string && data.registrationCode.size() <= 80))
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && (!('isDemo' in data) || data.isDemo is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMembership(data) {
+      return data.keys().hasAll(['id', 'groupId', 'memberName', 'role', 'ownerUid', 'status', 'createdAt'])
+        && data.keys().hasOnly(['id', 'groupId', 'memberName', 'role', 'ownerUid', 'status', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.groupId)
+        && data.memberName is string && data.memberName.size() >= 1 && data.memberName.size() <= 120
+        && data.role in ['admin', 'treasurer', 'representative', 'member']
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.status in ['active', 'inactive']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAllocationRule(data) {
+      return data.keys().hasAll(['id', 'groupId', 'ownerUid', 'ruleName', 'method', 'isApproved', 'createdAt'])
+        && data.keys().hasOnly(['id', 'groupId', 'ownerUid', 'ruleName', 'method', 'isApproved', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.groupId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.ruleName is string && data.ruleName.size() >= 2 && data.ruleName.size() <= 120
+        && data.method in ['equal', 'quantity_based', 'contribution_based', 'custom_weighted']
+        && data.isApproved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['id', 'orderCode', 'groupId', 'ownerUid', 'productName', 'requiredQuantity', 'unit', 'agreedOrderValue', 'revenueReceived', 'deliveryStatus', 'reconciliationStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderCode', 'groupId', 'ownerUid', 'productName', 'customerRef', 'orderDate', 'deliveryDate', 'requiredQuantity', 'unit', 'agreedOrderValue', 'revenueReceived', 'deliveryStatus', 'reconciliationStatus', 'approvedAllocationRule', 'isDemo', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.orderCode is string && data.orderCode.size() >= 2 && data.orderCode.size() <= 40
+        && isValidId(data.groupId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.productName is string && data.productName.size() >= 2 && data.productName.size() <= 160
+        && (!('customerRef' in data) || (data.customerRef is string && data.customerRef.size() <= 160))
+        && (!('orderDate' in data) || (data.orderDate is string && data.orderDate.size() <= 40))
+        && (!('deliveryDate' in data) || (data.deliveryDate is string && data.deliveryDate.size() <= 40))
+        && data.requiredQuantity is number && data.requiredQuantity >= 0
+        && data.unit is string && data.unit.size() <= 30
+        && data.agreedOrderValue is number && data.agreedOrderValue >= 0
+        && data.revenueReceived is number && data.revenueReceived >= 0
+        && data.deliveryStatus in ['pending', 'in_production', 'delivered', 'partial']
+        && data.reconciliationStatus in ['open', 'in_review', 'reconciled', 'closed']
+        && (!('approvedAllocationRule' in data) || (data.approvedAllocationRule in ['equal', 'quantity_based', 'contribution_based', 'custom_weighted']))
+        && (!('isDemo' in data) || data.isDemo is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderItem(data) {
+      return data.keys().hasAll(['id', 'orderId', 'ownerUid', 'itemName', 'requiredQty', 'producedQty', 'acceptedQty', 'rejectedQty', 'deliveredQty', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'ownerUid', 'itemName', 'requiredQty', 'producedQty', 'acceptedQty', 'rejectedQty', 'deliveredQty', 'unit', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.itemName is string && data.itemName.size() <= 160
+        && data.requiredQty is number && data.requiredQty >= 0
+        && data.producedQty is number && data.producedQty >= 0
+        && data.acceptedQty is number && data.acceptedQty >= 0
+        && data.rejectedQty is number && data.rejectedQty >= 0
+        && data.deliveredQty is number && data.deliveredQty >= 0
+        && (!('unit' in data) || (data.unit is string && data.unit.size() <= 30))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderMember(data) {
+      return data.keys().hasAll(['id', 'orderId', 'memberId', 'ownerUid', 'memberName', 'createdAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'memberId', 'ownerUid', 'memberName', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.memberName is string && data.memberName.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContribution(data) {
+      return data.keys().hasAll(['id', 'orderId', 'memberId', 'ownerUid', 'contributionType', 'quantity', 'unit', 'financialValue', 'confirmationStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'memberId', 'ownerUid', 'memberName', 'contributionType', 'quantity', 'unit', 'financialValue', 'date', 'voiceTranscript', 'confirmationStatus', 'idempotencyKey', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && (!('memberName' in data) || (data.memberName is string && data.memberName.size() <= 120))
+        && data.contributionType in ['production', 'raw_material', 'cash_advance', 'packaging_labor']
+        && data.quantity is number && data.quantity >= 0
+        && data.unit is string && data.unit.size() <= 30
+        && data.financialValue is number && data.financialValue >= 0
+        && (!('date' in data) || (data.date is string && data.date.size() <= 40))
+        && (!('voiceTranscript' in data) || (data.voiceTranscript is string && data.voiceTranscript.size() <= 1000))
+        && data.confirmationStatus in ['pending', 'confirmed', 'disputed', 'corrected']
+        && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConfirmation(data) {
+      return data.keys().hasAll(['id', 'orderId', 'contributionId', 'memberId', 'ownerUid', 'response', 'reviewStatus', 'createdAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'contributionId', 'memberId', 'ownerUid', 'originalValue', 'response', 'proposedCorrection', 'reviewStatus', 'authorizedDecisionBy', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.contributionId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && (!('originalValue' in data) || (data.originalValue is string && data.originalValue.size() <= 500))
+        && data.response in ['confirmed', 'disputed', 'correction_requested']
+        && (!('proposedCorrection' in data) || (data.proposedCorrection is string && data.proposedCorrection.size() <= 500))
+        && data.reviewStatus in ['pending', 'accepted', 'rejected']
+        && (!('authorizedDecisionBy' in data) || (data.authorizedDecisionBy is string && data.authorizedDecisionBy.size() <= 120))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['id', 'orderId', 'memberId', 'ownerUid', 'category', 'amount', 'paymentMethod', 'verificationStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'memberId', 'ownerUid', 'category', 'amount', 'spokenAmount', 'date', 'paymentMethod', 'transactionRef', 'explanation', 'verificationStatus', 'idempotencyKey', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.category in ['raw_materials', 'packaging', 'transportation', 'other_approved']
+        && data.amount is number && data.amount >= 0
+        && (!('spokenAmount' in data) || (data.spokenAmount is number && data.spokenAmount >= 0))
+        && (!('date' in data) || (data.date is string && data.date.size() <= 40))
+        && data.paymentMethod in ['upi', 'cash', 'bank_transfer']
+        && (!('transactionRef' in data) || (data.transactionRef is string && data.transactionRef.size() <= 120))
+        && (!('explanation' in data) || (data.explanation is string && data.explanation.size() <= 600))
+        && data.verificationStatus in ['verified', 'unverified', 'disputed', 'duplicate_flagged']
+        && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEvidence(data) {
+      return data.keys().hasAll(['id', 'orderId', 'expenseId', 'ownerUid', 'fileName', 'mimeType', 'createdAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'expenseId', 'ownerUid', 'fileName', 'mimeType', 'ocrExtractedAmount', 'ocrVendor', 'ocrDate', 'ocrReference', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.expenseId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.fileName is string && data.fileName.size() <= 200
+        && data.mimeType is string && data.mimeType.size() <= 80
+        && (!('ocrExtractedAmount' in data) || (data.ocrExtractedAmount is number && data.ocrExtractedAmount >= 0))
+        && (!('ocrVendor' in data) || (data.ocrVendor is string && data.ocrVendor.size() <= 160))
+        && (!('ocrDate' in data) || (data.ocrDate is string && data.ocrDate.size() <= 40))
+        && (!('ocrReference' in data) || (data.ocrReference is string && data.ocrReference.size() <= 120))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTransactionMatch(data) {
+      return data.keys().hasAll(['id', 'orderId', 'expenseId', 'ownerUid', 'matchStatus', 'varianceAmount', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'expenseId', 'ownerUid', 'matchStatus', 'varianceAmount', 'notes', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.expenseId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.matchStatus in ['matched', 'unmatched', 'mismatch', 'duplicate_candidate', 'missing_evidence', 'awaiting_review']
+        && data.varianceAmount is number
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDiscrepancy(data) {
+      return data.keys().hasAll(['id', 'orderId', 'ownerUid', 'type', 'severity', 'description', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'ownerUid', 'memberId', 'type', 'severity', 'description', 'status', 'resolutionNote', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && (!('memberId' in data) || (data.memberId is string && data.memberId.size() <= 128))
+        && data.type in ['amount_mismatch', 'missing_receipt', 'duplicate_candidate', 'quantity_difference', 'member_dispute', 'incomplete_payment']
+        && data.severity in ['low', 'medium', 'high']
+        && data.description is string && data.description.size() <= 800
+        && data.status in ['open', 'clarification_submitted', 'resolved', 'dismissed']
+        && (!('resolutionNote' in data) || (data.resolutionNote is string && data.resolutionNote.size() <= 800))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCorrection(data) {
+      return data.keys().hasAll(['id', 'orderId', 'ownerUid', 'recordType', 'recordId', 'oldValue', 'newValue', 'reason', 'requestedBy', 'approvedBy', 'createdAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'ownerUid', 'recordType', 'recordId', 'oldValue', 'newValue', 'reason', 'requestedBy', 'approvedBy', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.recordType in ['expense', 'contribution', 'order_quantity']
+        && isValidId(data.recordId)
+        && data.oldValue is string && data.oldValue.size() <= 400
+        && data.newValue is string && data.newValue.size() <= 400
+        && data.reason is string && data.reason.size() <= 500
+        && data.requestedBy is string && data.requestedBy.size() <= 120
+        && data.approvedBy is string && data.approvedBy.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidApproval(data) {
+      return data.keys().hasAll(['id', 'orderId', 'ownerUid', 'approvalType', 'approvedByRole', 'approvedByName', 'createdAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'ownerUid', 'approvalType', 'approvedByRole', 'approvedByName', 'notes', 'createdAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.approvalType in ['allocation_rule', 'settlement_final', 'order_closure']
+        && data.approvedByRole in ['admin', 'treasurer', 'representative']
+        && data.approvedByName is string && data.approvedByName.size() <= 120
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSettlement(data) {
+      return data.keys().hasAll(['id', 'orderId', 'memberId', 'ownerUid', 'allocationMethod', 'netPayable', 'alreadyPaid', 'outstanding', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'memberId', 'ownerUid', 'memberName', 'allocationMethod', 'grossShare', 'expenseReimbursement', 'netPayable', 'alreadyPaid', 'outstanding', 'roundingAdjustment', 'status', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && (!('memberName' in data) || (data.memberName is string && data.memberName.size() <= 120))
+        && data.allocationMethod is string && data.allocationMethod.size() <= 60
+        && (!('grossShare' in data) || data.grossShare is number)
+        && (!('expenseReimbursement' in data) || data.expenseReimbursement is number)
+        && data.netPayable is number
+        && data.alreadyPaid is number && data.alreadyPaid >= 0
+        && data.outstanding is number
+        && (!('roundingAdjustment' in data) || data.roundingAdjustment is number)
+        && data.status in ['simulated', 'approved', 'partially_paid', 'paid']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll(['id', 'orderId', 'settlementId', 'memberId', 'ownerUid', 'amount', 'method', 'paidAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'settlementId', 'memberId', 'ownerUid', 'amount', 'method', 'reference', 'paidAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.settlementId)
+        && isValidId(data.memberId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.amount is number && data.amount > 0
+        && data.method in ['upi', 'bank_transfer', 'cash']
+        && (!('reference' in data) || (data.reference is string && data.reference.size() <= 120))
+        && data.paidAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'actorRole', 'actorName', 'action', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerUid', 'actorRole', 'actorName', 'action', 'targetId', 'summary', 'createdAt'])
+        && isValidId(data.id)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.actorRole is string && data.actorRole.size() <= 40
+        && data.actorName is string && data.actorName.size() <= 120
+        && data.action is string && data.action.size() <= 160
+        && (!('targetId' in data) || (data.targetId is string && data.targetId.size() <= 128))
+        && data.summary is string && data.summary.size() <= 600
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'message', 'read', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'title', 'message', 'read', 'createdAt'])
+        && isValidId(data.id)
+        && data.userId is string && data.userId.size() <= 128
+        && data.title is string && data.title.size() <= 160
+        && data.message is string && data.message.size() <= 500
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVoiceSession(data) {
+      return data.keys().hasAll(['id', 'userId', 'language', 'provider', 'transcript', 'confirmed', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'language', 'provider', 'transcript', 'intent', 'confirmed', 'createdAt'])
+        && isValidId(data.id)
+        && data.userId is string && data.userId.size() <= 128
+        && data.language is string && data.language.size() <= 30
+        && data.provider is string && data.provider.size() <= 60
+        && data.transcript is string && data.transcript.size() <= 1000
+        && (!('intent' in data) || (data.intent is string && data.intent.size() <= 80))
+        && data.confirmed is bool
+        && data.createdAt is timestamp;
+    }
+
+    // --- Admin Registry ---
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // --- Users & Isolated PII ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrapAdminEmail());
+      allow create: if isValidId(userId)
+        && isSignedIn()
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().role != 'admin' || isAdmin());
+      allow update: if isValidId(userId)
+        && isSignedIn()
+        && isValidUserProfile(incoming())
+        && (isOwner(userId) || isAdmin())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'groupId', 'memberId', 'preferredLanguage', 'updatedAt'])
+            && incoming().role != 'admin'
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (existing().uid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(docId)
+          && isOwner(userId)
+          && isValidUserPrivate(incoming())
+          && incoming().uid == request.auth.uid
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(docId)
+          && (isOwner(userId) || isAdmin())
+          && isValidUserPrivate(incoming())
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'upiHandle', 'updatedAt']);
+        allow delete: if isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isValidId(notificationId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(notificationId)
+          && isOwner(userId)
+          && isValidNotification(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(notificationId)
+          && (isOwner(userId) || isAdmin())
+          && isValidNotification(incoming())
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isValidId(notificationId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /voiceSessions/{sessionId} {
+        allow get: if isValidId(sessionId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (existing().userId == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(sessionId)
+          && isOwner(userId)
+          && isValidVoiceSession(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // --- Producer Groups ---
+    match /groups/{groupId} {
+      allow get: if isValidId(groupId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+      allow create: if isValidId(groupId)
+        && isSignedIn()
+        && isValidGroup(incoming())
+        && incoming().id == groupId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(groupId)
+        && isSignedIn()
+        && isValidGroup(incoming())
+        && (existing().ownerUid == request.auth.uid || isAdmin())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['name', 'location', 'registrationCode', 'updatedAt']));
+      allow delete: if isValidId(groupId) && isAdmin();
+
+      match /memberships/{membershipId} {
+        allow get: if isValidId(membershipId) && isSignedIn() && (isGroupOwner(groupId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(membershipId)
+          && isSignedIn()
+          && isValidMembership(incoming())
+          && (isGroupOwner(groupId) || isAdmin())
+          && incoming().id == membershipId
+          && incoming().groupId == groupId
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(membershipId)
+          && isSignedIn()
+          && isValidMembership(incoming())
+          && (isGroupOwner(groupId) || isAdmin())
+          && incoming().id == existing().id
+          && incoming().groupId == existing().groupId
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['memberName', 'role', 'status']));
+        allow delete: if isValidId(membershipId) && isAdmin();
+      }
+
+      match /allocationRules/{ruleId} {
+        allow get: if isValidId(ruleId) && isSignedIn() && (isGroupOwner(groupId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(ruleId)
+          && isSignedIn()
+          && isValidAllocationRule(incoming())
+          && (isGroupOwner(groupId) || isAdmin())
+          && incoming().id == ruleId
+          && incoming().groupId == groupId
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(ruleId)
+          && isSignedIn()
+          && isValidAllocationRule(incoming())
+          && (isGroupOwner(groupId) || isAdmin())
+          && incoming().id == existing().id
+          && incoming().groupId == existing().groupId
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['ruleName', 'method', 'isApproved']));
+        allow delete: if isValidId(ruleId) && isAdmin();
+      }
+    }
+
+    // --- Collective Orders & Subcollections ---
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+      allow create: if isValidId(orderId)
+        && isSignedIn()
+        && isValidOrder(incoming())
+        && incoming().id == orderId
+        && incoming().ownerUid == request.auth.uid
+        && isGroupOwner(incoming().groupId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && isSignedIn()
+        && isValidOrder(incoming())
+        && (existing().ownerUid == request.auth.uid || isAdmin())
+        && (existing().reconciliationStatus != 'closed' || isAdmin())
+        && incoming().id == existing().id
+        && incoming().groupId == existing().groupId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['productName', 'customerRef', 'deliveryDate', 'requiredQuantity', 'agreedOrderValue', 'revenueReceived', 'deliveryStatus', 'reconciliationStatus', 'approvedAllocationRule', 'updatedAt']));
+      allow delete: if isValidId(orderId) && isAdmin();
+
+      match /items/{itemId} {
+        allow get: if isValidId(itemId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(itemId) && isSignedIn() && isValidOrderItem(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == itemId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().updatedAt == request.time;
+        allow update: if isValidId(itemId) && isSignedIn() && isValidOrderItem(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['requiredQty', 'producedQty', 'acceptedQty', 'rejectedQty', 'deliveredQty', 'updatedAt']));
+        allow delete: if isValidId(itemId) && isAdmin();
+      }
+
+      match /members/{memberId} {
+        allow get: if isValidId(memberId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(memberId) && isSignedIn() && isValidOrderMember(incoming())
+          && isOrderOwner(orderId) && incoming().id == memberId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(memberId) && isAdmin();
+      }
+
+      match /contributions/{contributionId} {
+        allow get: if isValidId(contributionId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(contributionId) && isSignedIn() && isValidContribution(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == contributionId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(contributionId) && isSignedIn() && isValidContribution(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['quantity', 'financialValue', 'confirmationStatus', 'updatedAt']));
+        allow delete: if isValidId(contributionId) && isAdmin();
+      }
+
+      match /confirmations/{confirmationId} {
+        allow get: if isValidId(confirmationId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(confirmationId) && isSignedIn() && isValidConfirmation(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == confirmationId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if isValidId(confirmationId) && isSignedIn() && isValidConfirmation(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['reviewStatus', 'authorizedDecisionBy']));
+        allow delete: if isValidId(confirmationId) && isAdmin();
+      }
+
+      match /expenses/{expenseId} {
+        allow get: if isValidId(expenseId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(expenseId) && isSignedIn() && isValidExpense(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == expenseId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(expenseId) && isSignedIn() && isValidExpense(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['amount', 'category', 'explanation', 'verificationStatus', 'transactionRef', 'updatedAt']));
+        allow delete: if isValidId(expenseId) && isAdmin();
+      }
+
+      match /evidence/{evidenceId} {
+        allow get: if isValidId(evidenceId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(evidenceId) && isSignedIn() && isValidEvidence(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == evidenceId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(evidenceId) && isAdmin();
+      }
+
+      match /matches/{matchId} {
+        allow get: if isValidId(matchId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(matchId) && isSignedIn() && isValidTransactionMatch(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == matchId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().updatedAt == request.time;
+        allow update: if isValidId(matchId) && isSignedIn() && isValidTransactionMatch(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['matchStatus', 'varianceAmount', 'notes', 'updatedAt']));
+        allow delete: if isValidId(matchId) && isAdmin();
+      }
+
+      match /discrepancies/{discrepancyId} {
+        allow get: if isValidId(discrepancyId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(discrepancyId) && isSignedIn() && isValidDiscrepancy(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == discrepancyId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+        allow update: if isValidId(discrepancyId) && isSignedIn() && isValidDiscrepancy(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'resolutionNote', 'updatedAt']));
+        allow delete: if isValidId(discrepancyId) && isAdmin();
+      }
+
+      match /corrections/{correctionId} {
+        allow get: if isValidId(correctionId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        // Corrections are append-only: immutable audit log
+        allow create: if isValidId(correctionId) && isSignedIn() && isValidCorrection(incoming())
+          && isOrderOwner(orderId)
+          && incoming().id == correctionId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /approvals/{approvalId} {
+        allow get: if isValidId(approvalId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(approvalId) && isSignedIn() && isValidApproval(incoming())
+          && isOrderOwner(orderId)
+          && incoming().id == approvalId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        allow update, delete: if false;
+      }
+
+      match /settlements/{settlementId} {
+        allow get: if isValidId(settlementId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(settlementId) && isSignedIn() && isValidSettlement(incoming())
+          && isOrderOwner(orderId) && isOrderOpen(orderId)
+          && incoming().id == settlementId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().updatedAt == request.time;
+        allow update: if isValidId(settlementId) && isSignedIn() && isValidSettlement(incoming())
+          && (isOrderOwner(orderId) || isAdmin()) && (isOrderOpen(orderId) || isAdmin())
+          && incoming().id == existing().id && incoming().orderId == existing().orderId
+          && incoming().ownerUid == existing().ownerUid && incoming().updatedAt == request.time
+          && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['allocationMethod', 'grossShare', 'expenseReimbursement', 'netPayable', 'alreadyPaid', 'outstanding', 'roundingAdjustment', 'status', 'updatedAt']));
+        allow delete: if isValidId(settlementId) && isAdmin();
+      }
+
+      match /payments/{paymentId} {
+        allow get: if isValidId(paymentId) && (isOrderOwner(orderId) || isAdmin());
+        allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+        allow create: if isValidId(paymentId) && isSignedIn() && isValidPayment(incoming())
+          && isOrderOwner(orderId)
+          && incoming().id == paymentId && incoming().orderId == orderId
+          && incoming().ownerUid == request.auth.uid && incoming().paidAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // --- System Audit Logs (Append-Only) ---
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isBootstrapAdminEmail());
+      allow create: if isValidId(logId)
+        && isSignedIn()
+        && isValidAuditLog(incoming())
+        && incoming().id == logId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

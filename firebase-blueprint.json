@@ -1,0 +1,463 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public role and display metadata for an authenticated HisaabSaathi user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "treasurer", "representative", "member"] },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "preferredLanguage": { "type": "string", "enum": ["hi-IN", "mr-IN", "en-IN", "hinglish"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "groupId", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record containing phone, email, and payout handle.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "upiHandle": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "ProducerGroup": {
+      "title": "ProducerGroup",
+      "description": "Women-led Self-Help Group or Producer Group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "registrationCode": { "type": "string", "maxLength": 80 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "location", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "Group member record linking a user to a producer group and role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "groupId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "treasurer", "representative", "member"] },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "memberName", "role", "ownerUid", "status", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Collective business order executed by a producer group.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "groupId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "customerRef": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "orderDate": { "type": "string", "maxLength": 40 },
+        "deliveryDate": { "type": "string", "maxLength": 40 },
+        "requiredQuantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "agreedOrderValue": { "type": "number" },
+        "revenueReceived": { "type": "number" },
+        "deliveryStatus": { "type": "string", "enum": ["pending", "in_production", "delivered", "partial"] },
+        "reconciliationStatus": { "type": "string", "enum": ["open", "in_review", "reconciled", "closed"] },
+        "approvedAllocationRule": { "type": "string", "enum": ["equal", "quantity_based", "contribution_based", "custom_weighted"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderCode", "groupId", "ownerUid", "productName", "requiredQuantity", "unit", "agreedOrderValue", "revenueReceived", "deliveryStatus", "reconciliationStatus", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Product line item within an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "maxLength": 160 },
+        "requiredQty": { "type": "number" },
+        "producedQty": { "type": "number" },
+        "acceptedQty": { "type": "number" },
+        "rejectedQty": { "type": "number" },
+        "deliveredQty": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "ownerUid", "itemName", "requiredQty", "producedQty", "acceptedQty", "rejectedQty", "deliveredQty", "updatedAt"]
+    },
+    "OrderMember": {
+      "title": "OrderMember",
+      "description": "Participation link between a member and an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "memberId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "memberId", "ownerUid", "memberName", "createdAt"]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "Member production or financial contribution recorded for an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "memberId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "contributionType": { "type": "string", "enum": ["production", "raw_material", "cash_advance", "packaging_labor"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 30 },
+        "financialValue": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "voiceTranscript": { "type": "string", "maxLength": 1000 },
+        "confirmationStatus": { "type": "string", "enum": ["pending", "confirmed", "disputed", "corrected"] },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "memberId", "ownerUid", "contributionType", "quantity", "unit", "financialValue", "confirmationStatus", "createdAt", "updatedAt"]
+    },
+    "MemberConfirmation": {
+      "title": "MemberConfirmation",
+      "description": "Member confirmation or dispute response on a recorded contribution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "contributionId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "originalValue": { "type": "string", "maxLength": 500 },
+        "response": { "type": "string", "enum": ["confirmed", "disputed", "correction_requested"] },
+        "proposedCorrection": { "type": "string", "maxLength": 500 },
+        "reviewStatus": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "authorizedDecisionBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "contributionId", "memberId", "ownerUid", "response", "reviewStatus", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Order expense entry with verification and evidence matching metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["raw_materials", "packaging", "transportation", "other_approved"] },
+        "amount": { "type": "number" },
+        "spokenAmount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "enum": ["upi", "cash", "bank_transfer"] },
+        "transactionRef": { "type": "string", "maxLength": 120 },
+        "explanation": { "type": "string", "maxLength": 600 },
+        "verificationStatus": { "type": "string", "enum": ["verified", "unverified", "disputed", "duplicate_flagged"] },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "memberId", "ownerUid", "category", "amount", "paymentMethod", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "EvidenceFile": {
+      "title": "EvidenceFile",
+      "description": "Uploaded receipt metadata and OCR extracted fields.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "expenseId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "ocrExtractedAmount": { "type": "number" },
+        "ocrVendor": { "type": "string", "maxLength": 160 },
+        "ocrDate": { "type": "string", "maxLength": 40 },
+        "ocrReference": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "expenseId", "ownerUid", "fileName", "mimeType", "createdAt"]
+    },
+    "TransactionMatch": {
+      "title": "TransactionMatch",
+      "description": "Evidence matching evaluation comparing spoken, entered, and OCR amounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "expenseId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "matchStatus": { "type": "string", "enum": ["matched", "unmatched", "mismatch", "duplicate_candidate", "missing_evidence", "awaiting_review"] },
+        "varianceAmount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "expenseId", "ownerUid", "matchStatus", "varianceAmount", "updatedAt"]
+    },
+    "Discrepancy": {
+      "title": "Discrepancy",
+      "description": "Detected discrepancy requiring clarification and resolution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["amount_mismatch", "missing_receipt", "duplicate_candidate", "quantity_difference", "member_dispute", "incomplete_payment"] },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "description": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "clarification_submitted", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "ownerUid", "type", "severity", "description", "status", "createdAt", "updatedAt"]
+    },
+    "Correction": {
+      "title": "Correction",
+      "description": "Immutable correction audit entry storing old and new financial values.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "recordType": { "type": "string", "enum": ["expense", "contribution", "order_quantity"] },
+        "recordId": { "type": "string", "maxLength": 128 },
+        "oldValue": { "type": "string", "maxLength": 400 },
+        "newValue": { "type": "string", "maxLength": 400 },
+        "reason": { "type": "string", "maxLength": 500 },
+        "requestedBy": { "type": "string", "maxLength": 120 },
+        "approvedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "ownerUid", "recordType", "recordId", "oldValue", "newValue", "reason", "requestedBy", "approvedBy", "createdAt"]
+    },
+    "Approval": {
+      "title": "Approval",
+      "description": "Authorized group approval record for allocation rules and order closure.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "approvalType": { "type": "string", "enum": ["allocation_rule", "settlement_final", "order_closure"] },
+        "approvedByRole": { "type": "string", "enum": ["admin", "treasurer", "representative"] },
+        "approvedByName": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "ownerUid", "approvalType", "approvedByRole", "approvedByName", "createdAt"]
+    },
+    "AllocationRule": {
+      "title": "AllocationRule",
+      "description": "Group settlement allocation rule configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ruleName": { "type": "string", "maxLength": 120 },
+        "method": { "type": "string", "enum": ["equal", "quantity_based", "contribution_based", "custom_weighted"] },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "groupId", "ownerUid", "ruleName", "method", "isApproved", "createdAt"]
+    },
+    "Settlement": {
+      "title": "Settlement",
+      "description": "Deterministic member-wise settlement record for an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "allocationMethod": { "type": "string", "maxLength": 60 },
+        "grossShare": { "type": "number" },
+        "expenseReimbursement": { "type": "number" },
+        "netPayable": { "type": "number" },
+        "alreadyPaid": { "type": "number" },
+        "outstanding": { "type": "number" },
+        "roundingAdjustment": { "type": "number" },
+        "status": { "type": "string", "enum": ["simulated", "approved", "partially_paid", "paid"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "memberId", "ownerUid", "allocationMethod", "netPayable", "alreadyPaid", "outstanding", "status", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Disbursement record toward an approved member settlement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "settlementId": { "type": "string", "maxLength": 128 },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["upi", "bank_transfer", "cash"] },
+        "reference": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "settlementId", "memberId", "ownerUid", "amount", "method", "paidAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable platform and financial action audit event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 160 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "actorRole", "actorName", "action", "summary", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped notification for confirmations, discrepancies, and payouts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "read", "createdAt"]
+    },
+    "VoiceSession": {
+      "title": "VoiceSession",
+      "description": "Voice interaction log storing spoken transcript, language, and confirmation state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "language": { "type": "string", "maxLength": 30 },
+        "provider": { "type": "string", "maxLength": 60 },
+        "transcript": { "type": "string", "maxLength": 1000 },
+        "intent": { "type": "string", "maxLength": 80 },
+        "confirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "language", "provider", "transcript", "confirmed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User public profile and role metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII for user."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/users/{userId}/voiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VoiceSession" },
+      "description": "User voice logs."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/ProducerGroup" },
+      "description": "Producer groups."
+    },
+    "/groups/{groupId}/memberships/{membershipId}": {
+      "schema": { "$ref": "#/entities/Membership" },
+      "description": "Group memberships."
+    },
+    "/groups/{groupId}/allocationRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/AllocationRule" },
+      "description": "Group allocation rules."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Collective orders."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Order production quantities and items."
+    },
+    "/orders/{orderId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/OrderMember" },
+      "description": "Participating members for order."
+    },
+    "/orders/{orderId}/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/Contribution" },
+      "description": "Member production and financial contributions."
+    },
+    "/orders/{orderId}/confirmations/{confirmationId}": {
+      "schema": { "$ref": "#/entities/MemberConfirmation" },
+      "description": "Member confirmation and dispute records."
+    },
+    "/orders/{orderId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Order expenses."
+    },
+    "/orders/{orderId}/evidence/{evidenceId}": {
+      "schema": { "$ref": "#/entities/EvidenceFile" },
+      "description": "Receipt evidence metadata."
+    },
+    "/orders/{orderId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/TransactionMatch" },
+      "description": "Transaction matching statuses."
+    },
+    "/orders/{orderId}/discrepancies/{discrepancyId}": {
+      "schema": { "$ref": "#/entities/Discrepancy" },
+      "description": "Discrepancies flagged for review."
+    },
+    "/orders/{orderId}/corrections/{correctionId}": {
+      "schema": { "$ref": "#/entities/Correction" },
+      "description": "Immutable correction audit records."
+    },
+    "/orders/{orderId}/approvals/{approvalId}": {
+      "schema": { "$ref": "#/entities/Approval" },
+      "description": "Order approval history."
+    },
+    "/orders/{orderId}/settlements/{settlementId}": {
+      "schema": { "$ref": "#/entities/Settlement" },
+      "description": "Member-wise deterministic settlements."
+    },
+    "/orders/{orderId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Settlement disbursement records."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable system audit trail."
+    }
+  }
+}
